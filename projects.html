@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشاريعنا — عبد العليم الرفيد</title>
+<meta name="description" content="مشاريع وأنظمة عربية منظمة حسب المجال: طلاب الجامعات، الأعمال، الأنظمة واللوحات، والأدوات الرقمية.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/plex-arabic-400.woff") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/plex-arabic-700.woff") format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:#F7F3E3;color:#10201A;line-height:1.8}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{background:#10201A;color:#F7F3E3;padding:34px 0 26px}
+.logo{font-weight:700;font-size:22px}.logo span{color:#F2C94C}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.35;margin:18px 0 8px}
+.lead{color:#DDE8D8;max-width:42em;margin:0}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:20px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:0;background:#F7F3E3;z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid #10201A;background:#fff;color:#10201A;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.tab[aria-selected="true"]{background:#10201A;color:#F2C94C}
+.tab:focus-visible{outline:3px solid #B8860B;outline-offset:2px}
+.panel{padding:18px 0 34px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.tab{padding:10px 16px;font-size:15px}}
+.card{border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;min-height:230px;color:#fff}
+.card h2{font-size:22px;line-height:1.5;margin:0}.card p{margin:0;flex:1;font-size:16px}
+.card .tag{font-weight:700;font-size:14px}
+.card .price{font-size:26px;font-weight:700}
+.card a{align-self:flex-start;background:#fff;color:#10201A;font-weight:700;text-decoration:none;border-radius:9px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+.c-green{background:#0E4D3C}.c-blue{background:#173F63}.c-wine{background:#6B1F2A}.c-amber{background:#7A4A08}.c-teal{background:#0F5E57}.c-plum{background:#4A2C4A}.c-dark{background:#10201A}
+.note{background:#FFF0CF;border:1px solid #E8D5A8;border-radius:12px;padding:14px 18px;margin:0 0 34px}
+footer{padding:0 0 40px;color:#5A6B60;font-size:15px;text-align:center}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+</style>
+<noscript><style>.panel[hidden]{display:block}.tabs{display:none}</style></noscript>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo">عبد العليم <span>الرفيد</span></div>
+<h1>مشاريعنا، مرتبة حسب مجالك</h1>
+<p class="lead">اختر التبويب الذي يخصك، وسترى مشاريعه فقط. كل مشروع حيّ تفتحه وتجربه بنفسك، والأسعار بداية قابلة للتفاوض حسب حجم العمل.</p>
+</div></header>
+<main class="wrap">
+<div class="tabs" role="tablist" aria-label="مجالات المشاريع">
+<button class="tab" id="tab-students" role="tab" aria-selected="true" aria-controls="panel-students" data-panel="panel-students">طلاب الجامعات</button>
+<button class="tab" id="tab-business" role="tab" aria-selected="false" aria-controls="panel-business" data-panel="panel-business" tabindex="-1">أعمال ومطاعم وعيادات</button>
+<button class="tab" id="tab-systems" role="tab" aria-selected="false" aria-controls="panel-systems" data-panel="panel-systems" tabindex="-1">أنظمة ولوحات</button>
+<button class="tab" id="tab-tools" role="tab" aria-selected="false" aria-controls="panel-tools" data-panel="panel-tools" tabindex="-1">أدوات رقمية</button>
+</div>
+
+<section class="panel" id="panel-students" role="tabpanel" aria-labelledby="tab-students">
+<div class="grid">
+<article class="card c-green"><span class="tag">حزمة ملفات · Excel وعرض وسيرة</span><h2>دفتر الفصل</h2><p>حاسبة معدل موزون تنبّهك بالمادة المهددة، ومخطط مذاكرة عكسي من يوم الاختبار، وقالبا عرض مناقشة وسيرة.</p><div class="price">29 ر.س</div><a href="index.html">افتح الصفحة وجرّب</a></article>
+<article class="card c-blue"><span class="tag">شرح ومراجعة ومرافقة</span><h2>خدمات طلاب الجامعات</h2><p>جلسة إنقاذ برمجة، مراجعة مشروع مادة، مرافقة مشروع تخرج حتى المناقشة، وتحليل بيانات يفهمه صاحبه.</p><div class="price">من 39 ر.س</div><a href="index.html#services">شاهد الخدمات</a></article>
+<article class="card c-wine"><span class="tag">مشروع تخرج · حتى المناقشة</span><h2>مرافقة مشروع تخرج حاسب</h2><p>من الفكرة والوثيقة SRS وUML إلى العرض ومحاكاة أسئلة اللجنة، مرحلة مرحلة حتى تدافع عن مشروعك بنفسك.</p><div class="price">من 449 ر.س</div><a href="index.html#services">ابدأ من هنا</a></article>
+</div></section>
+
+<section class="panel" id="panel-business" role="tabpanel" aria-labelledby="tab-business" hidden>
+<div class="grid">
+<article class="card c-green"><span class="tag">مطاعم وكافيهات · منيو QR</span><h2>سُفرة</h2><p>منيو عربي بالصور يطلب منه الزبون عبر واتساب، مع تقسيم فاتورة المجموعة على الطاولة نفسها.</p><div class="price">349 ر.س مرة واحدة</div><a href="https://raw.githack.com/alrfide/gulf-offers/main/menu-qr/index.html">افتح النظام الحي</a></article>
+<article class="card c-teal"><span class="tag">عيادات وصالونات · حجز مواعيد</span><h2>موعدي</h2><p>حجز مواعيد بالعربية مع قائمة انتظار تصطاد الإلغاءات وتملأ الفراغ قبل أن يضيع.</p><div class="price">449 ر.س مرة واحدة</div><a href="https://raw.githack.com/alrfide/gulf-offers/main/booking/index.html">افتح النظام الحي</a></article>
+<article class="card c-blue"><span class="tag">شركات صغيرة · Excel ورواتب</span><h2>مسير</h2><p>ملفات حضور ورواتب بمدقق قبل الصرف يفحص الآيبان والأخطاء ويقفل التصدير حتى تصلحها.</p><div class="price">399 ر.س مرة واحدة</div><a href="https://raw.githack.com/alrfide/gulf-offers/main/excel-hr/index.html">افتح النظام الحي</a></article>
+</div></section>
+
+<section class="panel" id="panel-systems" role="tabpanel" aria-labelledby="tab-systems" hidden>
+<div class="grid">
+<article class="card c-dark"><span class="tag">منصة رياضية عربية · كرة قدم</span><h2>KOOORA PRO</h2><p>منصة مباريات ونتائج عربية كاملة الاتجاهين، كل نادٍ بصفحته ولاعبيه، وبيانات من مصادر متعددة مدققة.</p><div class="price">مشروعنا الأكبر</div><a href="https://github.com/alrfide/kooora-pro">شاهد المشروع</a></article>
+<article class="card c-teal"><span class="tag">أدوية جملة · نظام خاص</span><h2>MEDNOVA</h2><p>منصة عربية لطلبات أدوية الجملة بأسعار تظهر بعد تسجيل الدخول الموثق فقط، ومخازن ومرتجعات وحجوزات.</p><div class="price">نظام عميل خاص</div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%D8%A7%D9%8B%20%D9%85%D8%B4%D8%A7%D8%A8%D9%87%D8%A7%D9%8B%20%D9%84%D9%80MEDNOVA%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A">اطلب نظاماً مشابهاً</a></article>
+<article class="card c-plum"><span class="tag">لوحات ومتاجر وروبوتات محادثة</span><h2>أنظمة حسب نشاطك</h2><p>لوحة تحكم عربية، متجر طلب عبر واتساب، أو روبوت محادثة يرد على عملائك، تُبنى على مقاس عملك.</p><div class="price">السعر حسب الحجم</div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%D8%A7%D9%8B%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A.%20%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9%3A%20">احكِ لنا مشكلتك</a></article>
+</div></section>
+
+<section class="panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+<div class="grid">
+<article class="card c-amber"><span class="tag">محلات عربية · قوالب جاهزة</span><h2>أدوات المحل العربي</h2><p>قوالب عربية جاهزة للمحل: فواتير ومخزون وطلبات، تعدّلها بنفسك دون برمجة.</p><div class="price">9 دولارات</div><a href="https://raw.githack.com/alrfide/arabic-shop-toolkit/main/index.html">افتح صفحة الأدوات</a></article>
+<article class="card c-green"><span class="tag">مفتوح المصدر · GitHub</span><h2>معروضاتنا على GitHub</h2><p>خمسة عشر مشروعاً عربياً منشوراً بأغلفتها وشرح المشكلة والحل، من إدارة الطلاب إلى مزامنة الطلبات.</p><div class="price">شاهد الكود بنفسك</div><a href="https://github.com/alrfide">افتح GitHub</a></article>
+<article class="card c-blue"><span class="tag">صفحات عربية RTL</span><h2>صفحة نشاطك بالعربية</h2><p>صفحة هبوط عربية سريعة بهوية نشاطك وزر واتساب، تُسلَّم جاهزة للنشر على أي استضافة.</p><div class="price">من 25 دولاراً</div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A">اطلب صفحتك</a></article>
+</div></section>
+
+<p class="note"><b>الأسعار قابلة للتفاوض</b> حسب حجم العمل وموعد التسليم، والسعر النهائي يثبت كتابة قبل البدء. لا نعرض رقم عملاء أو تقييم لا نملكه، جرّب الأنظمة الحية بنفسك واحكم.</p>
+</main>
+<footer>مشاريع عبد العليم الرفيد — أنظمة عربية تفتحها وتجربها قبل أن تدفع.</footer>
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('.tab'));
+ function select(tab,focus){
+  tabs.forEach(function(x){var on=x===tab;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+   document.getElementById(x.dataset.panel).hidden=!on;});
+  if(focus)tab.focus();
+ }
+ tabs.forEach(function(tab,i){
+  tab.addEventListener('click',function(){select(tab,false)});
+  tab.addEventListener('keydown',function(e){
+   var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;
+   if(d){e.preventDefault();select(tabs[(i+d+tabs.length)%tabs.length],true);}
+  });
+ });
+})();
+</script>
+</body>
+</html>

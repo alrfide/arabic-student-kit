@@ -107,6 +107,17 @@ section{padding:56px 0}
 .mentor h3{font-size:24px}.mentor p{max-width:38em}
 .mentor .amount2{font-size:38px;font-weight:700;white-space:nowrap}
 .mentor a{background:#10201A;color:#fff;font-weight:700;text-decoration:none;border-radius:9px;padding:11px 18px;min-height:48px;display:inline-flex;align-items:center}
+
+.svc-tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.svc-tabs::-webkit-scrollbar{display:none}
+.svc-tab{flex:0 0 auto;min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(247,243,227,.45);background:transparent;color:#F7F3E3;font:inherit;font-weight:700;font-size:16px;cursor:pointer;scroll-snap-align:start}
+.svc-tab[aria-selected="true"]{background:#F2C94C;border-color:#F2C94C;color:#2A1E05}
+.svc-tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.svc-panel{animation:svcIn .25s ease}
+.svc-panel .svc-grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.svc-panel .svc-grid{grid-template-columns:1fr}.svc-tab{padding:10px 16px;font-size:15px}}
+@keyframes svcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.svc-panel{animation:none}}
 .negotiable{margin-top:16px;border:1.5px dashed rgba(247,243,227,.55);border-radius:12px;padding:14px 18px;color:#F7F3E3}
 .price{background:var(--green);color:#fff;text-align:center}
 .price .amount{font-size:64px;font-weight:700;line-height:1.2}
@@ -118,12 +129,14 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:15px;text-align:center}
 @media(max-width:640px){.logo{font-size:23px}.about-link{font-size:14.5px;text-align:end}.sticky-cta{display:flex;position:fixed;inset-inline:14px;bottom:12px;z-index:9;justify-content:center;box-shadow:0 10px 26px rgba(11,93,52,.4)}body{padding-bottom:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<noscript><style>.svc-panel[hidden]{display:block}.svc-tabs{display:none}</style></noscript>
 </head>
 <body>
 <header class="hero">
  <div class="wrap">
   <div class="top">
    <div class="logo">دفتر <span>الفصل</span></div>
+   <a class="about-link" href="projects.html">كل مشاريعنا</a>
    <a class="about-link" href="about.html">ما هذا المنتج؟ الشرح الكامل</a>
   </div>
   <div class="hero-grid">
@@ -216,18 +229,34 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:15px;text-align:center}
    <h2>خدمات شرح ومرافقة لطلاب الجامعات</h2>
    <p>لطلاب علوم الحاسب ونظم المعلومات وإدارة الأعمال في الخليج. نشرح ونراجع شغلك ونجهزك للمناقشة، حتى تدافع عن مشروعك بنفسك. الأسعار بداية قابلة للتفاوض حسب حجم المهمة والموعد وعدد المراحل، والسعر النهائي يثبت كتابة قبل البدء.</p>
   </div>
-  <div class="svc-grid">
+  <div class="svc-tabs" role="tablist" aria-label="مجالات خدمات الطلاب">
+   <button class="svc-tab" id="tab-learn" role="tab" aria-selected="true" aria-controls="panel-learn" data-panel="panel-learn">شرح ومراجعة</button>
+   <button class="svc-tab" id="tab-grad" role="tab" aria-selected="false" aria-controls="panel-grad" data-panel="panel-grad" tabindex="-1">مشروع التخرج</button>
+   <button class="svc-tab" id="tab-data" role="tab" aria-selected="false" aria-controls="panel-data" data-panel="panel-data" tabindex="-1">بيانات وإخراج</button>
+  </div>
+  <div class="svc-panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn">
+   <div class="svc-grid">
    <article class="svc svc-rescue"><span class="tag">شرح مباشر · 60 دقيقة</span><h3>جلسة إنقاذ برمجة</h3><p>مفهوم عالق أو خطأ في كودك؟ نشرحه خطوة خطوة، وتستلم ملخصاً مكتوباً وتمريناً مشابهاً. حزمة 4 جلسات بـ129 ر.س.</p><div class="amount2"><span class="num">39</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%2839%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%D9%8A%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%3A%20">احجز جلستك</a></article>
    <article class="svc svc-review"><span class="tag">مراجعة · 48 ساعة</span><h3>مراجعة مشروع مادة</h3><p>نقرأ كودك ومتطلبات المادة، ونرتب الأخطاء بالأولوية، ثم جلسة شرح 45 دقيقة حتى تصلحها بنفسك وتفهمها.</p><div class="amount2"><span class="num">79</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%AF%D8%A9%20%2879%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D8%AD%D8%AC%D9%85%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9%3A%20%D8%8C%20%D9%85%D8%A7%20%D8%A3%D9%86%D8%AC%D8%B2%D8%AA%D9%87%20%D8%AD%D8%AA%D9%89%20%D8%A7%D9%84%D8%A2%D9%86%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">اطلب المراجعة</a></article>
+   </div>
+  </div>
+  <div class="svc-panel" id="panel-grad" role="tabpanel" aria-labelledby="tab-grad" hidden>
+   <div class="svc-grid">
    <article class="svc svc-srs"><span class="tag">مشروع تخرج · مرحلة أولى</span><h3>الفكرة والوثيقة</h3><p>فكرة قابلة للتنفيذ بوقتك الحقيقي، هيكل SRS مرتب، ومخططات UML وERD ترسمها معنا وتقدر تشرح كل جزء فيها.</p><div class="amount2"><span class="num">119</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D9%88%D8%AB%D9%8A%D9%82%D8%A9%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B1%D8%AC%20%28119%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D9%81%D9%83%D8%B1%D8%AA%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">ابدأ المرحلة</a></article>
    <article class="svc svc-defense"><span class="tag">مشروع تخرج · مرحلة أخيرة</span><h3>العرض والمناقشة</h3><p>عرض 14–20 شريحة من محتوى مشروعك، أسئلة لجنة متوقعة بإجاباتها، ومحاكاة مناقشة 45 دقيقة قبل اليوم الحقيقي.</p><div class="amount2"><span class="num">119</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B1%D8%AC%20%28119%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20">جهّز مناقشتك</a></article>
-   <article class="svc svc-data"><span class="tag">بيانات واستبيان · Excel وPython</span><h3>تحليل بيانات يفهمه صاحبه</h3><p>تنظيف بياناتك، جداول ورسوم واضحة، وتفسير مكتوب بلغة تقدر تدافع عنها أمام مشرفك، لا أرقام صامتة.</p><div class="amount2"><small>من</small> <span class="num">79</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D8%B3%D8%AA%D8%A8%D9%8A%D8%A7%D9%86%20%28%D9%85%D9%86%2079%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D8%AD%D8%AC%D9%85%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%B9%D8%AF%D8%AF%D9%87%D8%A7%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">أرسل بياناتك</a></article>
-   <article class="svc svc-other"><span class="tag">عرض · تقرير · سيرة · بورتفوليو</span><h3>إخراج يليق بشغلك</h3><p>عرض تقديمي من محتواك 59 ر.س، تنسيق تقريرك ومراجعه 59، سيرة وLinkedIn للتدريب 59، موقع بورتفوليو طالب 119 ر.س.</p><div class="amount2"><small>من</small> <span class="num">59</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B7%D8%A7%D9%84%D8%A8%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%3A%20%28%D8%B9%D8%B1%D8%B6%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%D9%8A%2059%20/%20%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%2059%20/%20%D8%B3%D9%8A%D8%B1%D8%A9%20%D9%88LinkedIn%2059%20/%20%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20119%20%D8%B1%D9%8A%D8%A7%D9%84%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">اختر خدمتك</a></article>
-  </div>
+   </div>
   <div class="mentor">
    <div><h3>مرافقة مشروع تخرج كاملة</h3><p>جلسات أسبوعية ومراجعة مرحلة مرحلة من الفكرة إلى المناقشة، والدفع على ثلاث مراحل مرتبطة بالتسليم، لا مبلغاً واحداً مقدماً.</p></div>
    <div class="amount2">من <span class="num">449</span> ر.س</div>
    <a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AA%D8%AE%D8%B1%D8%AC%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%28%D9%85%D9%86%20449%20%D8%B1%D9%8A%D8%A7%D9%84%20%D8%B9%D9%84%D9%89%20%D9%85%D8%B1%D8%A7%D8%AD%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D9%85%D8%B1%D8%AD%D9%84%D8%AA%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">ناقش مشروعك</a>
+  </div>
+  </div>
+  <div class="svc-panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+   <div class="svc-grid">
+   <article class="svc svc-data"><span class="tag">بيانات واستبيان · Excel وPython</span><h3>تحليل بيانات يفهمه صاحبه</h3><p>تنظيف بياناتك، جداول ورسوم واضحة، وتفسير مكتوب بلغة تقدر تدافع عنها أمام مشرفك، لا أرقام صامتة.</p><div class="amount2"><small>من</small> <span class="num">79</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D8%B3%D8%AA%D8%A8%D9%8A%D8%A7%D9%86%20%28%D9%85%D9%86%2079%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D8%AD%D8%AC%D9%85%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%B9%D8%AF%D8%AF%D9%87%D8%A7%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">أرسل بياناتك</a></article>
+   <article class="svc svc-other"><span class="tag">عرض · تقرير · سيرة · بورتفوليو</span><h3>إخراج يليق بشغلك</h3><p>عرض تقديمي من محتواك 59 ر.س، تنسيق تقريرك ومراجعه 59، سيرة وLinkedIn للتدريب 59، موقع بورتفوليو طالب 119 ر.س.</p><div class="amount2"><small>من</small> <span class="num">59</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B7%D8%A7%D9%84%D8%A8%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%3A%20%28%D8%B9%D8%B1%D8%B6%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%D9%8A%2059%20/%20%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%2059%20/%20%D8%B3%D9%8A%D8%B1%D8%A9%20%D9%88LinkedIn%2059%20/%20%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20119%20%D8%B1%D9%8A%D8%A7%D9%84%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">اختر خدمتك</a></article>
+  </div>
+   </div>
   </div>
   <p class="negotiable"><b>الأسعار قابلة للتفاوض</b> حسب حجم المهمة وموعدها وعدد مراحلها. أرسل جامعتي وتخصصك والمطلوب وموعدك النهائي في واتساب، ويصلك سعر نهائي ثابت قبل أي دفع. شرح ومرافقة ومراجعة لشغلك أنت، لا واجبات جاهزة ولا بحوث بالنيابة.</p>
  </div>
@@ -324,6 +353,24 @@ function plan(){
  days.appendChild(ex);
 }
 [examEl,chEl,hEl].forEach(e=>e.oninput=plan);plan();
+</script>
+
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('.svc-tab'));
+ function select(tab,focus){
+  tabs.forEach(function(x){var on=x===tab;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+   document.getElementById(x.dataset.panel).hidden=!on;});
+  if(focus)tab.focus();
+ }
+ tabs.forEach(function(tab,i){
+  tab.addEventListener('click',function(){select(tab,false)});
+  tab.addEventListener('keydown',function(e){
+   var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;
+   if(d){e.preventDefault();select(tabs[(i+d+tabs.length)%tabs.length],true);}
+  });
+ });
+})();
 </script>
 </body>
 </html>
