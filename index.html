@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفتر الفصل — حزمة الطالب: منظم Excel + قالب عرض + سيرة ذاتية</title>
+<meta name="description" content="حزمة رقمية عربية للطالب الجامعي: منظم فصل دراسي في Excel بحاسبة معدل وعدّ تنازلي، قالب عرض مشروع تخرج 14 شريحة، وقالب سيرة ذاتية A4. قوالب وأدوات تنظيم فقط.">
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-arabic-400.ttf) format("truetype")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(fonts/plex-arabic-700.ttf) format("truetype")}
+@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(fonts/amiri-bold.ttf) format("truetype")}
+:root{--green:#0e4d3c;--green2:#083528;--sand:#f7f1e3;--paper:#fffdf6;--brass:#a8741f;--clay:#b5442c;--ink:#1c2420;--line:#ddd0ae}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.75;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(14,77,60,.055) 35px 36px);pointer-events:none;z-index:0}
+.spine{position:fixed;top:0;right:0;width:14px;height:100%;background:var(--green);z-index:5}
+.spine::after{content:"";position:absolute;left:14px;top:0;width:3px;height:100%;background:var(--brass)}
+main{position:relative;z-index:1;max-width:1180px;margin:auto;padding:0 22px 90px}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0 10px;gap:14px;flex-wrap:wrap}
+.brand{font-family:Amiri,serif;font-size:30px;color:var(--green);font-weight:700}
+.brand small{display:block;font-family:"IBM Plex Sans Arabic";font-size:13px;color:var(--brass);font-weight:700;letter-spacing:.02em}
+.top-cta{background:var(--green);color:#fff;text-decoration:none;padding:10px 20px;border-radius:3px;font-weight:700}
+.top-cta:hover{background:var(--green2)}
+.hero{display:grid;grid-template-columns:1.5fr .9fr;gap:44px;align-items:center;padding:54px 0 30px}
+.eyebrow{color:var(--clay);font-weight:700;font-size:15px}
+h1{font-size:clamp(38px,6.4vw,72px);line-height:1.18;color:var(--green);font-weight:700;margin:12px 0 18px}
+h1 em{font-style:normal;color:var(--clay);text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:6px;text-underline-offset:12px}
+.lede{font-size:clamp(17px,2.2vw,21px);max-width:620px}
+.hero-points{margin:22px 0;display:grid;gap:8px;font-size:16.5px}
+.hero-points li{list-style:none;padding-inline-start:26px;position:relative}
+.hero-points li::before{content:"";position:absolute;inset-inline-start:2px;top:13px;width:14px;height:3px;background:var(--brass)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.btn-wa{background:var(--clay);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px 30px;border-radius:3px;box-shadow:5px 5px 0 var(--green)}
+.btn-wa:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--green)}
+.btn-ghost{color:var(--green);font-weight:700;text-decoration:none;border-bottom:3px solid var(--brass);padding-bottom:2px}
+.seal-wrap{display:flex;justify-content:center}
+.seal{width:290px;height:290px;border:4px double var(--clay);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-7deg);background:rgba(255,253,246,.65);color:var(--clay);padding:26px}
+.seal .price{font-size:64px;font-weight:700;line-height:1.1}
+.seal .cur{font-size:20px;font-weight:700}
+.seal .note{font-size:14.5px;color:var(--ink);margin-top:8px;line-height:1.6}
+section{padding:52px 0 8px}
+h2{font-size:clamp(28px,4vw,42px);color:var(--green);line-height:1.3;margin-bottom:10px}
+.sub{max-width:720px;font-size:17px;margin-bottom:26px}
+.ledger{border-top:3px solid var(--green)}
+.row{display:grid;grid-template-columns:64px 1.1fr 1.6fr auto;gap:20px;align-items:baseline;padding:24px 6px;border-bottom:1px solid var(--line)}
+.row .no{font-family:Amiri,serif;font-size:34px;color:var(--brass)}
+.row h3{font-size:22px;color:var(--green)}
+.row p{font-size:16px}
+.row .fmt{font-weight:700;color:var(--clay);white-space:nowrap;direction:ltr}
+.demo{background:var(--green);color:#eef5ef;padding:38px;border-radius:4px;box-shadow:10px 10px 0 var(--brass)}
+.demo h2{color:#fff}.demo .sub{color:#cfe3d6}
+.demo-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:34px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.22);text-align:right;font-size:16px}
+input,select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);width:100%}
+td input{max-width:110px}
+.gpa-out{text-align:center;border:2px dashed var(--brass);padding:26px 14px;align-self:center}
+.gpa-out .num{font-size:74px;font-weight:700;line-height:1.1;color:#fff}
+.gpa-out .lbl{color:#cfe3d6}
+.add-row{margin-top:14px;background:none;border:2px solid #fff;color:#fff;font:inherit;font-weight:700;padding:8px 18px;border-radius:3px;cursor:pointer}
+.add-row:hover{background:#fff;color:var(--green)}
+.gallery{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:start}
+.gallery figure{background:var(--paper);padding:12px;border:1px solid var(--line);box-shadow:7px 7px 0 rgba(14,77,60,.16)}
+.gallery img{width:100%;display:block}
+.gallery figcaption{font-size:14.5px;padding:10px 4px 2px;color:#4a554e}
+.gallery .stack{display:grid;gap:26px}
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--green)}
+.honest div{padding:28px}
+.honest .yes{background:var(--paper)}
+.honest .no{background:var(--green);color:#e7f0e9}
+.honest h3{font-size:21px;margin-bottom:12px}
+.honest .no h3{color:#fff}
+.honest li{margin-inline-start:20px;margin-bottom:7px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.step{border-top:5px solid var(--brass);padding-top:16px}
+.step b{font-family:Amiri,serif;font-size:40px;color:var(--clay);display:block;line-height:1}
+.step h3{color:var(--green);font-size:19px;margin:8px 0 4px}
+details{border-bottom:1px solid var(--line);padding:16px 4px}
+summary{cursor:pointer;font-weight:700;font-size:17.5px;color:var(--green)}
+details p{padding-top:8px;max-width:760px}
+.final{background:var(--green2);color:#eef5ef;text-align:center;padding:56px 24px;margin-top:60px;border-radius:4px}
+.final h2{color:#fff}
+.final .price-line{font-size:22px;margin:10px 0 24px}
+.final .price-line b{color:#f0c978;font-size:30px}
+footer{padding:34px 0 0;font-size:14.5px;color:#55615a;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;padding-top:30px}
+ .seal{width:240px;height:240px}.seal .price{font-size:52px}
+ .row{grid-template-columns:44px 1fr;gap:8px 14px}.row p{grid-column:2}.row .fmt{grid-column:2}
+ .demo{padding:24px 16px}.demo-grid{grid-template-columns:1fr}
+ .gallery,.honest,.steps{grid-template-columns:1fr}
+ .spine{width:8px}.spine::after{left:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="spine" aria-hidden="true"></div>
+<main>
+<header>
+  <div class="brand">دفتر الفصل<small>حزمة الطالب الجامعي — قوالب وأدوات تنظيم</small></div>
+  <a class="top-cta" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20(39%20%D8%B1%D9%8A%D8%A7%D9%84)">اطلب عبر واتساب</a>
+</header>
+
+<div class="hero">
+  <div>
+    <p class="eyebrow">لطلاب الجامعات في السعودية والإمارات وعُمان والكويت والبحرين</p>
+    <h1>فصلك كله في دفتر واحد: <em>موادك ومواعيدك وعرضك</em> مرتبة من أول أسبوع</h1>
+    <p class="lede">ثلاثة ملفات عربية جاهزة للتعديل: منظم فصل في Excel يحسب معدلك وينبّهك قبل التسليم، قالب عرض مشروع تخرج من 14 شريحة، وقالب سيرة ذاتية بمقاس A4. تضع محتواك أنت، وتخرج بشكل يليق بعملك.</p>
+    <ul class="hero-points">
+      <li>حاسبة معدل بالساعات المعتمدة + عدّ تنازلي لكل مهمة واختبار</li>
+      <li>شرائح عرض بهيكل واضح: مشكلة، منهجية، نتائج بالأرقام، حدود بصراحة</li>
+      <li>سيرة ذاتية بتصميمين، تصدّرها PDF بنفسك في دقائق</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn-wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20(39%20%D8%B1%D9%8A%D8%A7%D9%84)">اطلب الحزمة عبر واتساب</a>
+      <a class="btn-ghost" href="#demo">جرّب حاسبة المعدل الآن</a>
+    </div>
+  </div>
+  <div class="seal-wrap" aria-label="السعر 39 ريالاً سعودياً">
+    <div class="seal" id="seal">
+      <div class="price">39</div>
+      <div class="cur">ريالاً سعودياً — مرة واحدة</div>
+      <div class="note">≈ 39 درهماً إماراتياً<br>بلا اشتراك، والملفات تبقى عندك</div>
+    </div>
+  </div>
+</div>
+
+<section id="inside">
+  <h2>ماذا تستلم بالضبط؟</h2>
+  <p class="sub">لا وعود فضفاضة. هذه الملفات الثلاثة، وهذا ما يفعله كل ملف.</p>
+  <div class="ledger">
+    <div class="row"><span class="no">١</span><h3>منظم الفصل الدراسي</h3>
+      <p>خمس أوراق مترابطة: لوحة متابعة، مواد ودرجات بحاسبة معدل موزونة بالساعات، مهام بعدّ تنازلي يتلوّن عند اقتراب التسليم، جدول أسبوعي، وورقة اختبارات بخطة مراجعة. اكتب موادك مكان الأمثلة واللوحة تتحدث وحدها.</p>
+      <span class="fmt">Excel .xlsx</span></div>
+    <div class="row"><span class="no">٢</span><h3>قالب عرض مشروع التخرج</h3>
+      <p>14 شريحة عربية من اليمين لليسار: عنوان، خارطة عرض، مشكلة، هدف قابل للقياس، منهجية على خط زمني، بنية المشروع، رسم نتائج قابل للتعديل، مقارنة قبل/بعد، حدود المشروع، وملحق مراجع وأسئلة متوقعة. كل شريحة ترشدك بما تكتبه فيها.</p>
+      <span class="fmt">PowerPoint .pptx</span></div>
+    <div class="row"><span class="no">٣</span><h3>قالب السيرة الذاتية</h3>
+      <p>تصميمان بمقاس A4 للطالب والخريج الجديد: نبذة، تعليم ومشروع تخرج، خبرة وتدريب، مهارات وتواصل. استبدل ما بين القوسين وصدّر PDF من PowerPoint مباشرة.</p>
+      <span class="fmt">PowerPoint .pptx</span></div>
+    <div class="row"><span class="no">٤</span><h3>دليل «ابدأ من هنا»</h3>
+      <p>صفحة واحدة تختصر عليك التجربة: ترتيب البدء في 10 دقائق، وطريقة تصدير السيرة PDF، وحدود الرخصة والدعم.</p>
+      <span class="fmt">نصي .txt</span></div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="demo">
+    <h2>جرّب بنفسك: حاسبة المعدل من داخل المنظم</h2>
+    <p class="sub">نفس معادلة ملف Excel: كل مادة تُوزن بساعاتها. غيّر الأرقام وشاهد معدلك يتحدث فوراً. هذه عينة تفاعلية، والملف الكامل يصلك بعد الطلب.</p>
+    <div class="demo-grid">
+      <div>
+        <table aria-label="حاسبة المعدل التجريبية">
+          <thead><tr><th>المادة</th><th>الساعات</th><th>الدرجة من 4</th></tr></thead>
+          <tbody id="gpa-body"></tbody>
+        </table>
+        <button class="add-row" id="add-course" type="button">+ أضف مادة</button>
+      </div>
+      <div class="gpa-out" aria-live="polite">
+        <div class="lbl">معدلك المتوقع</div>
+        <div class="num" id="gpa-num">—</div>
+        <div class="lbl" id="gpa-hours"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preview">
+  <h2>معاينة حقيقية من الملفات</h2>
+  <p class="sub">لقطات من القوالب نفسها كما ستفتحها عندك، لا صور تسويقية.</p>
+  <div class="gallery">
+    <div class="stack">
+      <figure><img src="assets/slide-title.png" alt="شريحة عنوان قالب عرض مشروع التخرج">
+        <figcaption>شريحة العنوان في قالب العرض — استبدل ما بين القوسين ببيانات مشروعك.</figcaption></figure>
+      <figure><img src="assets/slide-method.png" alt="شريحة المنهجية على خط زمني من أربع خطوات">
+        <figcaption>شريحة المنهجية: خط زمني من أربع خطوات يشرح كيف عملت، لا ماذا حفظت.</figcaption></figure>
+    </div>
+    <figure><img src="assets/cv.png" alt="أحد تصميمي قالب السيرة الذاتية بمقاس A4">
+      <figcaption>التصميم الثاني للسيرة الذاتية: شريط جانبي للتواصل والمهارات واللغات.</figcaption></figure>
+  </div>
+</section>
+
+<section id="honest">
+  <h2>حدود صريحة، قبل أن تدفع</h2>
+  <p class="sub">نبيع أدوات تنظيم وعرض. عملك الأكاديمي يبقى عملك.</p>
+  <div class="honest">
+    <div class="yes"><h3>ما تفعله الحزمة</h3><ul>
+      <li>تنظّم موادك ومهامك ومواعيد اختباراتك في مكان واحد</li>
+      <li>تعطي عرضك هيكلاً واضحاً وتصميماً متناسقاً</li>
+      <li>تقدّم سيرتك بشكل مرتب يسهل قراءته</li>
+      <li>ترشدك في كل شريحة وورقة بما تكتبه أنت</li></ul></div>
+    <div class="no"><h3>ما لا تفعله — ولن نبيعه</h3><ul>
+      <li>لا حل واجبات ولا كتابة أبحاث أو تقارير بالنيابة عنك</li>
+      <li>لا محتوى أكاديمي جاهز ولا إجابات امتحانات</li>
+      <li>لا وعد بدرجة أو قبول وظيفي؛ النتيجة بيد عملك</li>
+      <li>لا إعادة بيع للملفات؛ الرخصة لاستخدامك الشخصي</li></ul></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>كيف تطلب وتستلم؟</h2>
+  <div class="steps">
+    <div class="step"><b>١</b><h3>راسلنا واتساب</h3><p>زر الطلب يفتح محادثة جاهزة النص. أخبرنا ببلدك وطريقة الدفع المناسبة لك.</p></div>
+    <div class="step"><b>٢</b><h3>ادفع بالطريقة المتفق عليها</h3><p>39 ريالاً أو ما يعادلها بعملتك. نتفق على الوسيلة في المحادثة قبل أي تحويل، ولا تدفع قبل أن تتضح لك الصورة كاملة.</p></div>
+    <div class="step"><b>٣</b><h3>استلم الملفات وابدأ</h3><p>يصلك ملف مضغوط فيه الملفات الأربعة، ودليل البدء يرتب لك أول 10 دقائق.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>أسئلة تتكرر</h2>
+  <details><summary>هل تعمل الملفات على جوالي؟</summary>
+    <p>ملف Excel يفتح في تطبيق Excel أو Google Sheets على الجوال، لكن التحرير المريح على حاسوب. قوالب PowerPoint تحتاج PowerPoint على حاسوب لتعديل مريح وتصدير PDF.</p></details>
+  <details><summary>جامعتي تحسب المعدل من 5، هل يناسبني المنظم؟</summary>
+    <p>نعم. اكتب درجتك من 5 وستظهر النتيجة من 5 بنفس المعادلة الموزونة بالساعات. تحقق دائماً من سلّم جامعتك الرسمي.</p></details>
+  <details><summary>هل أستطيع تغيير الألوان والخطوط؟</summary>
+    <p>نعم، كل عنصر في القوالب قابل للتعديل: نصوص وألوان وخطوط وشرائح. الهوية الحالية أخضر نخيلي ورملي، وتبديلها لا يكسر التخطيط.</p></details>
+  <details><summary>ماذا لو واجهتني مشكلة في ملف؟</summary>
+    <p>راسلنا واتساب بلقطة للمشكلة. إن كان العطل من الملف نفسه أصلحناه أو استبدلناه؛ وإن كان من طريقة الاستخدام شرحنا لك الخطوة.</p></details>
+  <details><summary>هل تشمل الحزمة كتابة محتوى مشروعي؟</summary>
+    <p>لا. القالب يرشدك بهيكل وأسئلة، والمحتوى تكتبه أنت. هذا حدّنا المهني والأخلاقي، وهو مكتوب هنا قبل الشراء لا بعده.</p></details>
+</section>
+
+<div class="final">
+  <h2>رتّب فصلك قبل أن يرتّبك</h2>
+  <p class="price-line">الحزمة كاملة: <b>39 ريالاً</b> — مرة واحدة، بلا اشتراك</p>
+  <a class="btn-wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20(39%20%D8%B1%D9%8A%D8%A7%D9%84)">اطلب عبر واتساب الآن</a>
+</div>
+
+<footer>
+  <span>دفتر الفصل — من عبد العليم الرفيد، مطوّر من ذمار، اليمن.</span>
+  <span>واتساب: <span dir="ltr">+967 771 796 368</span></span>
+</footer>
+</main>
+
+<script src="gsap.min.js"></script>
+<script>
+// GPA demo — same weighted formula as the Excel organizer
+const seed=[["رياضيات 101",3,3.7],["فيزياء عامة",4,3.3],["لغة إنجليزية",2,4.0]];
+const tbody=document.getElementById('gpa-body');
+function addRow(name,hours,grade){
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td><input aria-label="اسم المادة" value="'+name+'"></td>'+
+    '<td><input aria-label="الساعات" type="number" min="0" max="6" step="1" value="'+hours+'"></td>'+
+    '<td><input aria-label="الدرجة من 4" type="number" min="0" max="4" step="0.1" value="'+grade+'"></td>';
+  tr.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+  tbody.appendChild(tr);
+}
+function calc(){
+  let pts=0,hrs=0;
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    const inp=tr.querySelectorAll('input');
+    const h=parseFloat(inp[1].value),g=parseFloat(inp[2].value);
+    if(h>0&&g>=0){pts+=h*Math.min(g,4);hrs+=h;}
+  });
+  document.getElementById('gpa-num').textContent=hrs?(pts/hrs).toFixed(2):'—';
+  document.getElementById('gpa-hours').textContent=hrs?('من '+hrs+' ساعة معتمدة'):'أدخل مادة واحدة على الأقل';
+}
+seed.forEach(s=>addRow(...s)); calc();
+document.getElementById('add-course').addEventListener('click',()=>{addRow('مادة جديدة',3,3.0);calc();});
+
+// Motion: one orchestrated entrance + seal stamp + quiet reveals
+if(window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.from('header',{y:-24,autoAlpha:0,duration:.5})
+    .from('.hero .eyebrow, .hero h1, .hero .lede, .hero-points li, .cta-row',
+      {y:34,autoAlpha:0,duration:.65,stagger:.09},'-=.2')
+    .from('#seal',{scale:1.7,autoAlpha:0,rotate:4,duration:.45,ease:'power4.in'},'-=.35')
+    .to('#seal',{rotate:-7,duration:.18,ease:'power2.out'});
+  // Section reveals: transform only, content never hidden if anything fails
+  document.querySelectorAll('section, .final').forEach(el=>{
+    el.style.transition='transform .6s ease-out';
+    el.style.transform='translateY(26px)';
+  });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.style.transform='none';io.unobserve(e.target);}
+  }),{threshold:.08});
+  document.querySelectorAll('section, .final').forEach(el=>io.observe(el));
+  setTimeout(()=>document.querySelectorAll('section, .final')
+    .forEach(el=>el.style.transform='none'),4000);
+}
+</script>
+</body>
+</html>
