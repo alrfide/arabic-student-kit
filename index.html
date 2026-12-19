@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دفتر الفصل — معدّلك وخطة مذاكرتك في صفحة واحدة</title>
-<meta name="description" content="حاسبة معدل حية، منبّه المادة المهددة، ومخطط مذاكرة عكسي من تاريخ الاختبار. حزمة الطالب: منظم Excel وقالب عرض وسيرة ذاتية بـ39 ر.س.">
+<meta name="description" content="حاسبة معدل حية ومخطط مذاكرة عكسي، وحزمة دفتر الفصل بـ29 ر.س، وخدمات مرافقة وشرح لطلاب الجامعات: جلسة برمجة، مراجعة مشروع، وثيقة مشروع تخرج، عرض ومناقشة، وتحليل بيانات.">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <meta property="og:title" content="دفتر الفصل — حزمة الطالب">
 <meta property="og:description" content="احسب معدّلك، اكتشف المادة التي تسحبه للأسفل، وخطط مذاكرتك عكسياً من يوم الاختبار.">
@@ -88,6 +88,26 @@ section{padding:56px 0}
 .kit-item div{padding:16px 18px}
 .kit-item h3{color:#7A4A08;font-size:19px}
 .kit-item p{color:#4A3A1A;font-size:16px}
+
+.services{background:#10201A;color:#F7F3E3}
+.services .sec-head p{color:#DDE8D8}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.svc-grid{grid-template-columns:1fr}}
+.svc{border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;min-height:250px}
+.svc h3{font-size:21px;line-height:1.5}
+.svc p{font-size:16px;flex:1}
+.svc .tag{font-weight:700;font-size:14px;letter-spacing:.02em}
+.svc .amount2{font-size:34px;font-weight:700;line-height:1.2}
+.svc .amount2 small{font-size:15px;font-weight:400}
+.svc a{align-self:flex-start;background:#fff;color:#10201A;font-weight:700;text-decoration:none;border-radius:9px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+.svc-rescue{background:#0E4D3C}.svc-review{background:#173F63}.svc-srs{background:#6B1F2A}
+.svc-defense{background:#7A4A08}.svc-data{background:#0F5E57}.svc-other{background:#4A2C4A}
+.mentor{margin-top:18px;background:#F2C94C;color:#2A1E05;border-radius:16px;padding:24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mentor h3{font-size:24px}.mentor p{max-width:38em}
+.mentor .amount2{font-size:38px;font-weight:700;white-space:nowrap}
+.mentor a{background:#10201A;color:#fff;font-weight:700;text-decoration:none;border-radius:9px;padding:11px 18px;min-height:48px;display:inline-flex;align-items:center}
+.negotiable{margin-top:16px;border:1.5px dashed rgba(247,243,227,.55);border-radius:12px;padding:14px 18px;color:#F7F3E3}
 .price{background:var(--green);color:#fff;text-align:center}
 .price .amount{font-size:64px;font-weight:700;line-height:1.2}
 .price p{color:#DDE8D8;max-width:36em;margin:8px auto 22px}
@@ -111,8 +131,9 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:15px;text-align:center}
     <h1>معدّلك وخطة مذاكرتك، <span class="u">قبل ما يفاجئك الاختبار</span></h1>
     <p class="lead">جرّب بنفسك الآن: احسب معدّلك، واكتشف المادة التي تسحبه للأسفل، ثم خطّط مذاكرتك عكسياً من يوم الاختبار. الحزمة الكاملة ملفات Excel وعرض وسيرة جاهزة للتعديل.</p>
     <div class="cta-row">
-     <a class="btn btn-wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20(39%20%D8%B1%D9%8A%D8%A7%D9%84)">اطلب الحزمة بـ<span class="num">39</span> ر.س</a>
+     <a class="btn btn-wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20(29%20%D8%B1%D9%8A%D8%A7%D9%84)">اطلب الحزمة بـ<span class="num">29</span> ر.س</a>
      <a class="btn btn-ghost" href="#gpa">جرّب الحاسبة</a>
+     <a class="btn btn-ghost" href="#services">خدمات شرح ومرافقة</a>
     </div>
    </div>
    <div class="notebook" aria-label="مثال دفتر درجات">
@@ -188,18 +209,41 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:15px;text-align:center}
  </div>
 </section>
 
+
+<section class="services" id="services">
+ <div class="wrap">
+  <div class="sec-head">
+   <h2>خدمات شرح ومرافقة لطلاب الجامعات</h2>
+   <p>لطلاب علوم الحاسب ونظم المعلومات وإدارة الأعمال في الخليج. نشرح ونراجع شغلك ونجهزك للمناقشة، حتى تدافع عن مشروعك بنفسك. الأسعار بداية قابلة للتفاوض حسب حجم المهمة والموعد وعدد المراحل، والسعر النهائي يثبت كتابة قبل البدء.</p>
+  </div>
+  <div class="svc-grid">
+   <article class="svc svc-rescue"><span class="tag">شرح مباشر · 60 دقيقة</span><h3>جلسة إنقاذ برمجة</h3><p>مفهوم عالق أو خطأ في كودك؟ نشرحه خطوة خطوة، وتستلم ملخصاً مكتوباً وتمريناً مشابهاً. حزمة 4 جلسات بـ129 ر.س.</p><div class="amount2"><span class="num">39</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%2839%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%D9%8A%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%3A%20">احجز جلستك</a></article>
+   <article class="svc svc-review"><span class="tag">مراجعة · 48 ساعة</span><h3>مراجعة مشروع مادة</h3><p>نقرأ كودك ومتطلبات المادة، ونرتب الأخطاء بالأولوية، ثم جلسة شرح 45 دقيقة حتى تصلحها بنفسك وتفهمها.</p><div class="amount2"><span class="num">79</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%AF%D8%A9%20%2879%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D8%AD%D8%AC%D9%85%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9%3A%20%D8%8C%20%D9%85%D8%A7%20%D8%A3%D9%86%D8%AC%D8%B2%D8%AA%D9%87%20%D8%AD%D8%AA%D9%89%20%D8%A7%D9%84%D8%A2%D9%86%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">اطلب المراجعة</a></article>
+   <article class="svc svc-srs"><span class="tag">مشروع تخرج · مرحلة أولى</span><h3>الفكرة والوثيقة</h3><p>فكرة قابلة للتنفيذ بوقتك الحقيقي، هيكل SRS مرتب، ومخططات UML وERD ترسمها معنا وتقدر تشرح كل جزء فيها.</p><div class="amount2"><span class="num">119</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D9%88%D8%AB%D9%8A%D9%82%D8%A9%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B1%D8%AC%20%28119%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D9%81%D9%83%D8%B1%D8%AA%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">ابدأ المرحلة</a></article>
+   <article class="svc svc-defense"><span class="tag">مشروع تخرج · مرحلة أخيرة</span><h3>العرض والمناقشة</h3><p>عرض 14–20 شريحة من محتوى مشروعك، أسئلة لجنة متوقعة بإجاباتها، ومحاكاة مناقشة 45 دقيقة قبل اليوم الحقيقي.</p><div class="amount2"><span class="num">119</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B1%D8%AC%20%28119%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%3A%20">جهّز مناقشتك</a></article>
+   <article class="svc svc-data"><span class="tag">بيانات واستبيان · Excel وPython</span><h3>تحليل بيانات يفهمه صاحبه</h3><p>تنظيف بياناتك، جداول ورسوم واضحة، وتفسير مكتوب بلغة تقدر تدافع عنها أمام مشرفك، لا أرقام صامتة.</p><div class="amount2"><small>من</small> <span class="num">79</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D8%B3%D8%AA%D8%A8%D9%8A%D8%A7%D9%86%20%28%D9%85%D9%86%2079%20%D8%B1%D9%8A%D8%A7%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D8%AD%D8%AC%D9%85%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%B9%D8%AF%D8%AF%D9%87%D8%A7%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">أرسل بياناتك</a></article>
+   <article class="svc svc-other"><span class="tag">عرض · تقرير · سيرة · بورتفوليو</span><h3>إخراج يليق بشغلك</h3><p>عرض تقديمي من محتواك 59 ر.س، تنسيق تقريرك ومراجعه 59، سيرة وLinkedIn للتدريب 59، موقع بورتفوليو طالب 119 ر.س.</p><div class="amount2"><small>من</small> <span class="num">59</span> <small>ر.س · قابل للتفاوض</small></div><a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B7%D8%A7%D9%84%D8%A8%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D8%A9%3A%20%28%D8%B9%D8%B1%D8%B6%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%D9%8A%2059%20/%20%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%2059%20/%20%D8%B3%D9%8A%D8%B1%D8%A9%20%D9%88LinkedIn%2059%20/%20%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20119%20%D8%B1%D9%8A%D8%A7%D9%84%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">اختر خدمتك</a></article>
+  </div>
+  <div class="mentor">
+   <div><h3>مرافقة مشروع تخرج كاملة</h3><p>جلسات أسبوعية ومراجعة مرحلة مرحلة من الفكرة إلى المناقشة، والدفع على ثلاث مراحل مرتبطة بالتسليم، لا مبلغاً واحداً مقدماً.</p></div>
+   <div class="amount2">من <span class="num">449</span> ر.س</div>
+   <a href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AA%D8%AE%D8%B1%D8%AC%20%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%28%D9%85%D9%86%20449%20%D8%B1%D9%8A%D8%A7%D9%84%20%D8%B9%D9%84%D9%89%20%D9%85%D8%B1%D8%A7%D8%AD%D9%84%D8%8C%20%D9%82%D8%A7%D8%A8%D9%84%D8%A9%20%D9%84%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%29.%20%D8%AC%D8%A7%D9%85%D8%B9%D8%AA%D9%8A%20%D9%88%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%3A%20%D8%8C%20%D9%85%D8%B1%D8%AD%D9%84%D8%AA%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9%3A%20%D8%8C%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%3A%20">ناقش مشروعك</a>
+  </div>
+  <p class="negotiable"><b>الأسعار قابلة للتفاوض</b> حسب حجم المهمة وموعدها وعدد مراحلها. أرسل جامعتي وتخصصك والمطلوب وموعدك النهائي في واتساب، ويصلك سعر نهائي ثابت قبل أي دفع. شرح ومرافقة ومراجعة لشغلك أنت، لا واجبات جاهزة ولا بحوث بالنيابة.</p>
+ </div>
+</section>
 <section class="price">
  <div class="wrap">
-  <div class="amount"><span class="num">39</span> ر.س</div>
+  <div class="amount"><span class="num">29</span> ر.س</div>
   <p>دفعة واحدة، والملفات تصلك عبر واتساب وتعدّلها بنفسك. التفاصيل والأسئلة وحدود المنتج في الشرح المنفصل.</p>
   <div class="cta-row" style="justify-content:center">
-   <a class="btn btn-wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20(39%20%D8%B1%D9%8A%D8%A7%D9%84)">اطلب عبر واتساب</a>
+   <a class="btn btn-wa" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20(29%20%D8%B1%D9%8A%D8%A7%D9%84)">اطلب عبر واتساب</a>
    <a class="btn btn-ghost" href="about.html">اقرأ الشرح الكامل</a>
   </div>
  </div>
 </section>
-<footer>دفتر الفصل — أدوات تنظيم للطالب. الديمو في هذه الصفحة يعمل في متصفحك ولا يُرسل بياناتك لأي مكان.</footer>
-<a class="btn btn-wa sticky-cta" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20(39%20%D8%B1%D9%8A%D8%A7%D9%84)">اطلب الحزمة بـ<span class="num">39</span> ر.س</a>
+<footer>دفتر الفصل وخدمات مرافقة الطلاب — الديمو يعمل في متصفحك ولا يُرسل بياناتك لأي مكان. الأسعار قابلة للتفاوض حسب المهمة.</footer>
+<a class="btn btn-wa sticky-cta" href="https://wa.me/967771796368?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%B2%D9%85%D8%A9%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20(29%20%D8%B1%D9%8A%D8%A7%D9%84)">اطلب الحزمة بـ<span class="num">29</span> ر.س</a>
 
 <script>
 const rowsEl=document.getElementById('rows');
